@@ -10,6 +10,7 @@ export default function HeroSection({ onScrollTo }) {
   const sectionRef = useRef(null);
   const bgParallaxRef = useRef(null);
   const stageRef = useRef(null);
+  const bowlFoodRef = useRef(null);
   const itemRefs = useRef({});
   const [explodeAmount, setExplodeAmount] = useState(0);
 
@@ -71,6 +72,17 @@ export default function HeroSection({ onScrollTo }) {
           },
         });
 
+        // Fade out food bed inside bowl as ingredients lift off, revealing the empty bowl
+        tl.to(
+          bowlFoodRef.current,
+          {
+            opacity: 0,
+            duration: 0.14,
+            ease: 'power2.out',
+          },
+          0.03
+        );
+
         NACHOS_CUTOUTS.forEach((item, idx) => {
           const el = itemRefs.current[item.id];
           if (!el) return;
@@ -112,6 +124,17 @@ export default function HeroSection({ onScrollTo }) {
             returnStart
           );
         });
+
+        // Restore original food bed seamlessly as ingredients return into the bowl
+        tl.to(
+          bowlFoodRef.current,
+          {
+            opacity: 1,
+            duration: 0.16,
+            ease: 'power2.inOut',
+          },
+          0.78
+        );
       },
       sectionRef
     );
@@ -139,7 +162,7 @@ export default function HeroSection({ onScrollTo }) {
       id="hero"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#1D241C] flex items-center pt-18 pb-8 sm:pt-24 sm:pb-12 lg:pt-28 lg:pb-14"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#1D241C] flex items-center pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-28 lg:pb-12"
     >
       {/* Restored Atmospheric Real Cafe Interior Backdrop */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -201,7 +224,7 @@ export default function HeroSection({ onScrollTo }) {
 
         {/* Nachos Cutout Stage (order-1 on mobile so it renders ABOVE text, order-2 on desktop) */}
         <div
-          className="order-1 lg:order-2 lg:col-span-6 relative z-30 flex items-center justify-center py-1 sm:py-4 pointer-events-none"
+          className="order-1 lg:order-2 lg:col-span-6 relative z-30 flex items-center justify-center py-6 sm:py-8 lg:py-8 pointer-events-none"
           style={{ perspective: '1300px' }}
         >
           <div
@@ -209,7 +232,7 @@ export default function HeroSection({ onScrollTo }) {
             aria-hidden="true"
           >
             <div
-              className="w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] lg:w-[520px] lg:h-[520px] rounded-full transition-opacity duration-300"
+              className="w-[260px] h-[260px] sm:w-[400px] sm:h-[400px] lg:w-[480px] lg:h-[480px] rounded-full transition-opacity duration-300"
               style={{
                 background:
                   'radial-gradient(circle, rgba(217,182,140,0.22) 0%, rgba(57,71,53,0.14) 48%, rgba(26,25,22,0) 74%)',
@@ -220,7 +243,7 @@ export default function HeroSection({ onScrollTo }) {
 
           <div
             ref={stageRef}
-            className="relative w-full max-w-[295px] sm:max-w-[450px] lg:max-w-[540px] aspect-[4/3] scale-100 lg:scale-[0.96] translate-x-[7.5%] lg:translate-x-[5%] overflow-visible [transform-style:preserve-3d]"
+            className="relative w-full max-w-[275px] sm:max-w-[420px] lg:max-w-[475px] xl:max-w-[500px] aspect-[4/3] scale-100 lg:scale-[0.94] translate-x-[7.5%] lg:translate-x-[5%] overflow-visible [transform-style:preserve-3d]"
           >
             {NACHOS_CUTOUTS.map((item) => (
               <div
@@ -239,20 +262,35 @@ export default function HeroSection({ onScrollTo }) {
                 }}
                 className="absolute pointer-events-none"
               >
-                <img
-                  src={item.src}
-                  alt={item.label}
-                  draggable={false}
-                  style={{
-                    filter:
-                      item.group === 'bowl'
-                        ? 'drop-shadow(0 32px 48px rgba(0,0,0,0.72))'
-                        : explodeAmount > 0.05
-                        ? 'drop-shadow(0 20px 22px rgba(0,0,0,0.62))'
-                        : 'drop-shadow(0 6px 10px rgba(0,0,0,0.35))',
-                  }}
-                  className="w-full h-full object-fill select-none"
-                />
+                {item.group === 'bowl' ? (
+                  <>
+                    {/* Clean empty ceramic bowl revealed when ingredients lift off */}
+                    <img
+                      src={item.emptySrc}
+                      alt="Empty cream ceramic bowl"
+                      draggable={false}
+                      style={{
+                        filter: 'drop-shadow(0 32px 48px rgba(0,0,0,0.72))',
+                      }}
+                      className="w-full h-full object-fill select-none"
+                    />
+                    {/* Original loaded bowl bed that fades cleanly out as ingredients spread */}
+                    <img
+                      ref={bowlFoodRef}
+                      src={item.src}
+                      alt={item.label}
+                      draggable={false}
+                      className="absolute inset-0 w-full h-full object-fill select-none"
+                    />
+                  </>
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    draggable={false}
+                    className="w-full h-full object-fill select-none"
+                  />
+                )}
               </div>
             ))}
           </div>

@@ -315,12 +315,13 @@ export const NACHOS_CUTOUTS = [
     group: 'bowl',
     label: 'Ceramic Sharing Bowl',
     src: '/images/neighbourhood/nachos-layers/bowl-base.png',
+    emptySrc: '/images/neighbourhood/nachos-layers/bowl-empty.png',
     leftPct: 12.059,
     topPct: 17.255,
     widthPct: 60.294,
     heightPct: 75.686,
     zIndex: 10,
-    explode: { x: 0, y: 68, rotateZ: -4, rotateX: 16, rotateY: 0, scale: 0.93 },
+    explode: { x: 0, y: 46, rotateZ: -4, rotateX: 16, rotateY: 0, scale: 0.93 },
   },
   {
     id: 'beans',
@@ -332,7 +333,7 @@ export const NACHOS_CUTOUTS = [
     widthPct: 22.059,
     heightPct: 20.392,
     zIndex: 20,
-    explode: { x: 78, y: 122, rotateZ: 12, rotateX: -8, rotateY: 14, scale: 1.18 },
+    explode: { x: 74, y: 92, rotateZ: 12, rotateX: -8, rotateY: 14, scale: 1.16 },
   },
   {
     id: 'sour-cream',
@@ -368,7 +369,7 @@ export const NACHOS_CUTOUTS = [
     widthPct: 14.559,
     heightPct: 14.51,
     zIndex: 26,
-    explode: { x: -95, y: -115, rotateZ: -20, rotateX: 18, rotateY: -12, scale: 1.22 },
+    explode: { x: -92, y: -92, rotateZ: -20, rotateX: 18, rotateY: -12, scale: 1.2 },
   },
   {
     id: 'chip-9',
@@ -440,7 +441,7 @@ export const NACHOS_CUTOUTS = [
     widthPct: 9.706,
     heightPct: 20.392,
     zIndex: 35,
-    explode: { x: 86, y: -158, rotateZ: 18, rotateX: 18, rotateY: 14, scale: 1.25 },
+    explode: { x: 82, y: -118, rotateZ: 18, rotateX: 18, rotateY: 14, scale: 1.22 },
   },
   {
     id: 'chip-3',
@@ -464,7 +465,7 @@ export const NACHOS_CUTOUTS = [
     widthPct: 15,
     heightPct: 8.235,
     zIndex: 37,
-    explode: { x: 34, y: -188, rotateZ: 24, rotateX: -18, rotateY: 16, scale: 1.24 },
+    explode: { x: 32, y: -138, rotateZ: 24, rotateX: -18, rotateY: 16, scale: 1.22 },
   },
   {
     id: 'chip-1',
@@ -476,7 +477,7 @@ export const NACHOS_CUTOUTS = [
     widthPct: 16.471,
     heightPct: 14.51,
     zIndex: 38,
-    explode: { x: -128, y: -162, rotateZ: -26, rotateX: 14, rotateY: -18, scale: 1.24 },
+    explode: { x: -124, y: -122, rotateZ: -26, rotateX: 14, rotateY: -18, scale: 1.22 },
   },
   {
     id: 'olive-1',
@@ -488,7 +489,7 @@ export const NACHOS_CUTOUTS = [
     widthPct: 3.824,
     heightPct: 3.922,
     zIndex: 45,
-    explode: { x: -58, y: -222, rotateZ: 68, rotateX: 24, rotateY: -22, scale: 1.65 },
+    explode: { x: -56, y: -162, rotateZ: 68, rotateX: 24, rotateY: -22, scale: 1.6 },
   },
   {
     id: 'olive-2',
@@ -512,7 +513,7 @@ export const NACHOS_CUTOUTS = [
     widthPct: 2.941,
     heightPct: 4.706,
     zIndex: 47,
-    explode: { x: 185, y: -158, rotateZ: 105, rotateX: 18, rotateY: 20, scale: 1.65 },
+    explode: { x: 175, y: -122, rotateZ: 105, rotateX: 18, rotateY: 20, scale: 1.6 },
   },
 ];
 
