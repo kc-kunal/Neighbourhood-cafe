@@ -6,7 +6,7 @@ import { BrandLockup } from './BrandMark';
 const NAV_LINKS = [
   { label: 'Exploded Nachos', href: '#hero' },
   { label: 'Our Story', href: '#about' },
-  { label: 'Food & Coffee', href: '#menu' },
+  { label: 'Berry Shake', href: '#strawberry-shake' },
   { label: 'Experience', href: '#experience' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Visit Us', href: '#visit' },
@@ -31,11 +31,10 @@ export default function Navbar({ onScrollTo }) {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'bg-[#24231F]/88 backdrop-blur-md border-b border-[#F5F0E7]/10 py-3 sm:py-3.5'
-            : 'bg-gradient-to-b from-[#1A1916]/80 to-transparent py-3.5 sm:py-5'
-        }`}
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled
+          ? 'bg-[#24231F]/88 backdrop-blur-md border-b border-[#F5F0E7]/10 py-3 sm:py-3.5'
+          : 'bg-gradient-to-b from-[#1A1916]/80 to-transparent py-3.5 sm:py-5'
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
           <a

@@ -7,7 +7,7 @@ export default function FooterSection({ onScrollTo }) {
   const links = [
     { label: 'Featured Nachos', href: '#hero' },
     { label: 'Our Story', href: '#about' },
-    { label: 'Food & Coffee', href: '#menu' },
+    { label: 'Berry Shake', href: '#strawberry-shake' },
     { label: 'Experience', href: '#experience' },
     { label: 'Gallery', href: '#gallery' },
     { label: 'Visit Us', href: '#visit' },

@@ -179,11 +179,11 @@ export default function HeroSection({ onScrollTo }) {
           <div className="hero-entrance flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-4 pt-1 sm:pt-2">
             <button
               type="button"
-              onClick={() => onScrollTo?.('#menu')}
-              data-cursor="MENU"
+              onClick={() => onScrollTo?.('#strawberry-shake')}
+              data-cursor="SHAKE"
               className="group inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-4 bg-[#F5F0E7] text-[#24231F] hover:bg-[#E7D8C3] text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-semibold transition-all duration-300"
             >
-              <span>Explore Our Menu</span>
+              <span>Explore Berry Shake</span>
               <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </button>
 

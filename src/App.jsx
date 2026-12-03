@@ -6,7 +6,7 @@ import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
-import MenuSection from './components/MenuSection';
+import StrawberryShakeSection from './components/StrawberryShakeSection';
 import ExperienceSection from './components/ExperienceSection';
 import GallerySection from './components/GallerySection';
 import VisitSection from './components/VisitSection';
@@ -67,7 +67,7 @@ export default function App() {
       <main>
         <HeroSection onScrollTo={handleScrollTo} />
         <AboutSection />
-        <MenuSection />
+        <StrawberryShakeSection />
         <ExperienceSection />
         <GallerySection />
         <VisitSection />
